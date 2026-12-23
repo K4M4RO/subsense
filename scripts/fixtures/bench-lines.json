@@ -1,0 +1,14 @@
+[
+  { "title": "Sitcom de bureau", "prevLine": "I'll handle the client myself.", "line": "That's what she said.", "nextLine": "Michael, no." },
+  { "title": "Drame policier", "prevLine": "We found the car.", "line": "Let's not jump the gun here.", "nextLine": "We need a warrant first." },
+  { "title": "Série ado", "prevLine": "Did you see her new car?", "line": "She's totally loaded, no cap.", "nextLine": "Must be nice." },
+  { "title": "Thriller", "prevLine": "They know we're here.", "line": "We gotta bail before things go south.", "nextLine": "Grab the bag." },
+  { "title": "Comédie romantique", "prevLine": "So, the date?", "line": "Honestly, I think I've been ghosted.", "nextLine": "Oh no, I'm sorry." },
+  { "title": "Série médicale", "prevLine": "His pressure is dropping.", "line": "Push one of epi, stat!", "nextLine": "Charging to 200." },
+  { "title": "Série britannique", "prevLine": "How was the interview?", "line": "Bit of a dog's dinner, to be honest.", "nextLine": "That bad?" },
+  { "title": "Drame familial", "prevLine": "You never call.", "line": "I've been swamped, Mom, cut me some slack.", "nextLine": "Fine." },
+  { "title": "Série d'affaires", "prevLine": "They rejected the offer.", "line": "Then we play hardball.", "nextLine": "Call the lawyers." },
+  { "title": "Western", "prevLine": "You can't stay here.", "line": "I reckon I'll be fixin' to leave come mornin'.", "nextLine": "Good." },
+  { "title": "Série de braquage", "prevLine": "Is the vault open?", "line": "Hold your horses, I'm on it.", "nextLine": "Thirty seconds." },
+  { "title": "Sitcom", "prevLine": "Did you eat my sandwich?", "line": "I may or may not have had a bite.", "nextLine": "Joey!" }
+]

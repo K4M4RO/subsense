@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Subsense",
+  "short_name": "Subsense",
+  "version": "0.1.0",
+  "description": "Explique en direct la réplique en cours sur Netflix à partir d'un fichier .srt (Groq ou Mistral).",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage", "unlimitedStorage", "identity"],
+  "host_permissions": [
+    "https://api.groq.com/*",
+    "https://api.mistral.ai/*",
+    "https://api.opensubtitles.com/*",
+    "https://*.opensubtitles.com/*",
+    "https://*.opensubtitles.org/*",
+    "https://docs.googleapis.com/*",
+    "https://www.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.netflix.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": { "default": "Alt+E" },
+      "description": "Expliquer la réplique en cours"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Subsense — options"
+  }
+}

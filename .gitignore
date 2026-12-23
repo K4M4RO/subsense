@@ -1,0 +1,24 @@
+# Secrets — ne jamais commiter
+.env
+.env.local
+.env.*.local
+
+# Build / deps
+node_modules/
+dist/
+*.zip
+coverage/
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code : consignes, permissions et réglages personnels (jamais publiés)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Sous-titres téléchargés (usage personnel, ne pas commiter)
+srt/

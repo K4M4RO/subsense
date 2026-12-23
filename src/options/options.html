@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Subsense — Options</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0d0f12;
+        --card: #16191e;
+        --fg: #e8eaed;
+        --muted: #9aa0a6;
+        --line: rgba(255, 255, 255, 0.1);
+        --accent: #e50914;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+      h1 { font-size: 22px; margin: 0 0 4px; }
+      h2 { font-size: 15px; margin: 0 0 12px; }
+      p.lead { color: var(--muted); margin: 0 0 24px; }
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px 20px;
+        margin-bottom: 16px;
+      }
+      label.field { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: center; margin: 10px 0; }
+      .muted { color: var(--muted); font-size: 12px; }
+      input[type='text'], input[type='password'], select {
+        font: inherit; color: var(--fg); background: #0f1216;
+        border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; width: 100%;
+      }
+      .key-row { display: flex; gap: 8px; }
+      button {
+        font: inherit; color: var(--fg); cursor: pointer;
+        background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line);
+        border-radius: 7px; padding: 7px 12px;
+      }
+      button:hover { background: rgba(255, 255, 255, 0.14); }
+      button.primary { background: var(--accent); border-color: var(--accent); font-weight: 600; }
+      .actions { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
+      #saved { color: #46d369; font-size: 13px; }
+      .check { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { color: var(--muted); font-weight: 500; }
+      td.ep { white-space: pre-line; color: var(--muted); font-size: 12px; }
+      td.learn { min-width: 200px; }
+      td.cue { max-width: 300px; }
+      .term-row { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+      .term { font-weight: 600; font-size: 14px; }
+      .kind { font-size: 11px; padding: 0 6px; border-radius: 9px; border: 1px solid var(--line); color: var(--muted); }
+      .kind-word { color: #8ab4f8; border-color: rgba(138, 180, 248, 0.4); }
+      .kind-expression { color: #f6c26b; border-color: rgba(246, 194, 107, 0.4); }
+      .kind-structure { color: #81c995; border-color: rgba(129, 201, 149, 0.4); }
+      .meaning { margin-top: 2px; }
+      .note { color: var(--muted); font-size: 12px; margin-top: 2px; }
+      .pending { color: var(--muted); font-style: italic; }
+      button.retry { padding: 3px 8px; font-size: 12px; color: #f6c26b; }
+      details { margin-top: 4px; color: var(--muted); font-size: 12px; }
+      summary { cursor: pointer; }
+      .exp { white-space: pre-line; margin-top: 4px; }
+      #deck-progress { color: var(--muted); font-size: 12px; }
+      #deck-status { color: #f28b82; font-size: 12px; }
+      #gdoc-status.error { color: #f28b82; }
+      #gdoc-status.ok { color: #46d369; }
+      a { color: #8ab4f8; }
+      code#redirect-uri { user-select: all; }
+      .empty { color: var(--muted); font-style: italic; }
+      kbd { font: inherit; font-size: 12px; padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Subsense</h1>
+      <p class="lead">
+        Sur une page <code>netflix.com/watch/…</code>, appuyez sur <kbd>Alt</kbd>+<kbd>E</kbd> pour expliquer la réplique en cours.
+      </p>
+
+      <form id="settings-form">
+        <section>
+          <h2>Clés API</h2>
+          <p class="muted">
+            Stockées localement dans le navigateur (<code>chrome.storage.local</code>). Elles ne sont lues que par le service worker
+            de l'extension, jamais par la page Netflix.
+          </p>
+          <label class="field">
+            <span>Groq</span>
+            <span class="key-row"><input type="password" id="key-groq" autocomplete="off" spellcheck="false" /><button type="button" data-reveal="key-groq">👁</button></span>
+          </label>
+          <label class="field">
+            <span>Mistral</span>
+            <span class="key-row"><input type="password" id="key-mistral" autocomplete="off" spellcheck="false" /><button type="button" data-reveal="key-mistral">👁</button></span>
+          </label>
+          <label class="field">
+            <span>OpenSubtitles</span>
+            <span class="key-row"><input type="password" id="key-opensubtitles" autocomplete="off" spellcheck="false" /><button type="button" data-reveal="key-opensubtitles">👁</button></span>
+          </label>
+        </section>
+
+        <section>
+          <h2>Explications</h2>
+          <label class="field">
+            <span>Fournisseur</span>
+            <select id="provider">
+              <option value="groq">Groq</option>
+              <option value="mistral">Mistral</option>
+            </select>
+          </label>
+          <label class="field"><span>Modèle Groq</span><input type="text" id="groq-model" spellcheck="false" /></label>
+          <label class="field"><span>Modèle Mistral</span><input type="text" id="mistral-model" spellcheck="false" /></label>
+          <p class="muted">Astuce : lancez <code>npm run bench</code> pour savoir lequel est le plus rapide chez vous.</p>
+        </section>
+
+        <section>
+          <h2>Lecture</h2>
+          <label class="field">
+            <span>Langue des sous-titres</span>
+            <input type="text" id="language" maxlength="5" placeholder="en" spellcheck="false" />
+          </label>
+          <label class="check"><input type="checkbox" id="auto-pause" /> Pause automatique de la vidéo pendant l'explication</label>
+          <label class="check"><input type="checkbox" id="show-button" /> Afficher le bouton discret « E » sur la vidéo</label>
+        </section>
+
+        <section>
+          <h2>Google Doc (séances Gemini)</h2>
+          <p class="muted">
+            L'extension crée son propre Doc « Subsense — English session » et n'a accès qu'à ce fichier (autorisation
+            Google <code>drive.file</code>). Les consignes en haut du Doc sont écrites une seule fois ; la section 1 est réécrite
+            à chaque mise à jour à partir du Deck, et les mots ajoutés par Gemini dans la section 2 sont importés dans le Deck.
+          </p>
+          <label class="field">
+            <span>Client ID Google</span>
+            <input type="text" id="google-client-id" placeholder="….apps.googleusercontent.com" spellcheck="false" autocomplete="off" />
+          </label>
+          <p class="muted">URI de redirection à déclarer dans Google Cloud : <code id="redirect-uri"></code></p>
+        </section>
+
+        <div class="actions">
+          <button type="submit" class="primary">Enregistrer</button>
+          <span id="saved" hidden>✓ Enregistré</span>
+        </div>
+      </form>
+
+      <section style="margin-top: 28px">
+        <h2>Deck <span id="deck-count" class="muted"></span></h2>
+        <div class="actions" style="margin: 0 0 12px">
+          <button type="button" id="export-csv">Exporter en CSV (Anki)</button>
+          <button type="button" id="retry-all" hidden>⚠ Réessayer les échecs</button>
+          <span id="deck-progress"></span>
+          <span id="deck-status" hidden></span>
+        </div>
+        <div id="deck"></div>
+      </section>
+
+      <section>
+        <h2>Doc de séance</h2>
+        <div class="actions" style="margin: 0 0 8px">
+          <button type="button" id="gdoc-sync" class="primary">Mettre à jour le Doc</button>
+          <a id="gdoc-link" href="#" target="_blank" rel="noopener" hidden>Ouvrir le Doc ↗</a>
+        </div>
+        <p id="gdoc-status" class="muted"></p>
+      </section>
+
+      <section>
+        <h2>Sous-titres en cache</h2>
+        <div id="cache"></div>
+        <div class="actions"><button type="button" id="clear-cache">Vider le cache</button></div>
+      </section>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
